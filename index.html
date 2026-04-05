@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Human 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pookie-pink: #ffafcc;
+            --deep-pink: #ff2e63;
+            --soft-white: #fff0f3;
+            --glass: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffafcc 0%, #ffc8dd 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+
+        .pookie-tag {
+            background: var(--deep-pink);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .love-letter-box {
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 5px solid var(--deep-pink);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 20px;
+            text-align: left;
+            font-size: 1rem;
+            line-height: 1.8;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid white;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-grid img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .vibe-check-btn {
+            background: var(--deep-pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 46, 99, 0.3);
+        }
+
+        .vibe-check-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 46, 99, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="glass-card">
+            <div class="pookie-tag">CERTIFIED POOKIE ENERGY 🎀</div>
+            <h1>Hi My Best Person! ✨</h1>
+            
+            <div class="love-letter-box">
+                ami jani, tumi amake bhalobaso,<br>
+                amar mon bole, tumi amar shobcheye boro inspiration.<br>
+                tumi amar chotto chotto din gulo ke boro shundor kore fela.<br>
+                ami chai tumi amar sathe thako, kokhono amake chere jeyo na ,<br>
+                i love you also very much.<br><br>
+                eita amar chotto notun love letter, shudhu tomar jonno. 💫✨
+            </div>
+            
+            <div class="photo-grid">
+              
+                <img src="pic5.jpg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/200?text=Image+Not+Found'">
+                <img src="pic6.jpg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/200?text=Image+Not+Found'">
+            </div>
+
+            <button class="vibe-check-btn" onclick="showLove()">Click for a surprise 🌸</button>
+            <p id="love-msg" style="display:none; margin-top: 20px; font-weight: 600; color: var(--deep-pink);"></p>
+        </div>
+
+        <footer>
+            Made with 💖 by your only pookie.
+        </footer>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        const messages = [
+            "Tumi amar favorite human! 🌍",
+            "Tomar sathe thaka tai amar shobcheye boro shanti. 🧸",
+            "Keep smiling, pookie. Ami shob shomoy achhi! 🎀",
+            "Tumi amar chotto purnima! 🌕"
+        ];
+
+        function showLove() {
+            const msgElement = document.getElementById('love-msg');
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            msgElement.innerText = randomMsg;
+            msgElement.style.display = 'block';
+            msgElement.style.animation = 'fadeIn 0.5s';
+        }
+    </script>
+</body>
+</html>
